@@ -1,0 +1,121 @@
+:root {
+  --ink: #172d51;
+  --text: #3e4b60;
+  --paper: #fcfaf5;
+  --gold: #ab7b3e;
+  --line: #d9d8d2;
+  --display: Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--ink);
+  text-underline-offset: 0.22em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 5px;
+}
+
+header, nav, .links, .button {
+  display: flex;
+  align-items: center;
+}
+
+header {
+  width: min(86%, 78rem);
+  margin: 0 auto;
+  min-height: clamp(5rem, 11svh, 7rem);
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+header a, .button { text-decoration: none; }
+
+.monogram {
+  font: 500 2.65rem/1 var(--display);
+  letter-spacing: -0.09em;
+  padding: 0.2em 0.12em 0 0;
+}
+
+nav { gap: clamp(1.4rem, 3.3vw, 3rem); }
+
+nav a {
+  padding-block: 0.75rem;
+  font-size: 0.97rem;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover, nav [aria-current] { border-color: var(--gold); }
+
+main {
+  width: min(90%, 48rem);
+  margin: clamp(4rem, 20svh, 14rem) auto 3rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font: 500 clamp(2.25rem, 10vw, 5.75rem)/1.1 var(--display);
+  letter-spacing: -0.045em;
+}
+
+p {
+  margin: 1.5rem auto 2rem;
+  color: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.links {
+  justify-content: center;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+}
+
+.button {
+  gap: 0.65rem;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.45rem;
+  border: 1px solid #94a0b1;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  background: var(--paper);
+}
+
+.button svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.button .external { width: 0.95rem; }
+.button:hover { border-color: var(--ink); background: #eeeee9; }
+.primary { background: var(--ink); color: white; border-color: var(--ink); }
+.primary:hover { background: #29476e; }
+
+@media (max-width: 40rem) {
+  header { width: 90%; min-height: 4.75rem; }
+  .monogram { font-size: 2.1rem; }
+  nav { gap: 1.1rem; }
+  nav a { font-size: 0.9rem; }
+  .links { max-width: 21rem; margin: auto; gap: 0.7rem; }
+  .button { flex: 1; padding-inline: 0.6rem; font-size: 0.95rem; }
+  .primary { flex-basis: 100%; }
+}
